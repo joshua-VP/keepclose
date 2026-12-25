@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { apiRequest } from '../api/client.js';
+import { UNAUTHORIZED_EVENT, apiRequest } from '../api/client.js';
 
 const AuthContext = createContext(null);
 
@@ -23,6 +23,13 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     loadUser();
   }, [loadUser]);
+
+  // An expired session sends the user back to the login page.
+  useEffect(() => {
+    const clearUser = () => setUser(null);
+    window.addEventListener(UNAUTHORIZED_EVENT, clearUser);
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, clearUser);
+  }, []);
 
   const value = useMemo(
     () => ({

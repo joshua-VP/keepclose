@@ -1,39 +1,39 @@
 import mongoose from 'mongoose';
+import { jsonOptions } from '../utils/jsonOptions.js';
+
+export const RELATIONSHIPS = ['family', 'friend', 'partner', 'colleague', 'other'];
+export const RHYTHM_UNITS = ['hours', 'days', 'weeks'];
+
+const rhythmSchema = new mongoose.Schema(
+  {
+    every: { type: Number, required: true, min: 1 },
+    unit: { type: String, required: true, enum: RHYTHM_UNITS },
+  },
+  { _id: false },
+);
+
+const noteSchema = new mongoose.Schema(
+  {
+    text: { type: String, required: true },
+    createdAt: { type: Date, default: Date.now },
+  },
+  { toJSON: jsonOptions },
+);
 
 const personSchema = new mongoose.Schema(
   {
-    userId: { type: mongoose.Schema.Types.ObjectId, required: true, index: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     name: { type: String, required: true, trim: true, maxlength: 80 },
-    relationship: {
-      type: String,
-      enum: ['family', 'friend', 'partner', 'colleague', 'other'],
-      default: 'friend',
-    },
-    phone: { type: String },
-    rhythm: {
-      type: {
-        every: { type: Number, min: 1 },
-        unit: { type: String, enum: ['hours', 'days', 'weeks'] },
-      },
-    },
-    lastContactedAt: { type: Date },
-    notes: [
-      {
-        text: { type: String, required: true },
-        createdAt: { type: Date, default: Date.now },
-      },
-    ],
+    relationship: { type: String, enum: RELATIONSHIPS, default: 'friend' },
+    phone: { type: String, default: null },
+    rhythm: { type: rhythmSchema, default: null },
+    lastContactedAt: { type: Date, default: null },
+    notes: [noteSchema],
   },
-  { timestamps: true }
+  { timestamps: true, toJSON: jsonOptions },
 );
 
-// Index on userId + name for search efficiency
+// Also covers queries by userId alone.
 personSchema.index({ userId: 1, name: 1 });
-
-personSchema.methods.toJSON = function toJSON() {
-  const obj = this.toObject();
-  delete obj.__v;
-  return obj;
-};
 
 export default mongoose.model('Person', personSchema);

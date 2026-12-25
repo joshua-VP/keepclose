@@ -1,15 +1,23 @@
 import { Router } from 'express';
+import {
+  createPerson,
+  deletePerson,
+  getPeople,
+  getPerson,
+  updatePerson,
+} from '../controllers/peopleController.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody } from '../middleware/validate.js';
-import { peopleSearchSchema, peopleCreateSchema, peopleUpdateSchema } from '../validators/peopleValidators.js';
-import { getPeople, createPerson, getPerson, updatePerson, deletePerson } from '../controllers/peopleController.js';
+import { createPersonSchema, updatePersonSchema } from '../validators/peopleValidators.js';
 
 const router = Router();
 
-router.get('/', requireAuth, validateBody(peopleSearchSchema), getPeople);
-router.post('/', requireAuth, validateBody(peopleCreateSchema), createPerson);
-router.get('/:id', requireAuth, validateBody(peopleUpdateSchema), getPerson);
-router.patch('/:id', requireAuth, validateBody(peopleUpdateSchema), updatePerson);
-router.delete('/:id', requireAuth, validateBody(peopleUpdateSchema), deletePerson);
+router.use(requireAuth);
+
+router.get('/', getPeople);
+router.post('/', validateBody(createPersonSchema), createPerson);
+router.get('/:id', getPerson);
+router.patch('/:id', validateBody(updatePersonSchema), updatePerson);
+router.delete('/:id', deletePerson);
 
 export default router;

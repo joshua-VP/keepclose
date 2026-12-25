@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Layout() {
@@ -21,6 +21,12 @@ export default function Layout() {
         <Link to="/" className="brand">
           KeepClose
         </Link>
+        <nav aria-label="Main">
+          <NavLink to="/" end>
+            Today
+          </NavLink>
+          <NavLink to="/people">People</NavLink>
+        </nav>
         <button type="button" className="button-plain" onClick={handleLogout}>
           Log out
         </button>

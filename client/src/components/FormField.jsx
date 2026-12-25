@@ -1,17 +1,18 @@
 import { useId } from 'react';
 
-export default function FormField({ label, error, ...inputProps }) {
+// Renders an input by default. Pass as="select" with options for a dropdown.
+export default function FormField({ as: Control = 'input', label, error, ...props }) {
   const id = useId();
   const errorId = `${id}-error`;
 
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <input
+      <Control
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        {...inputProps}
+        {...props}
       />
       {error && (
         <p id={errorId} className="field-error">

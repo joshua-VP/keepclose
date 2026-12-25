@@ -2,7 +2,11 @@ import { Navigate, Route, Routes } from 'react-router';
 import Layout from './components/Layout.jsx';
 import { GuestOnly, RequireUser } from './components/RouteGuards.jsx';
 import { useAuth } from './context/AuthContext.jsx';
+import EditPersonPage from './pages/EditPersonPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import NewPersonPage from './pages/NewPersonPage.jsx';
+import PeoplePage from './pages/PeoplePage.jsx';
+import PersonPage from './pages/PersonPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import TodayPage from './pages/TodayPage.jsx';
 
@@ -39,6 +43,10 @@ export default function App() {
       <Route element={<RequireUser />}>
         <Route element={<Layout />}>
           <Route path="/" element={<TodayPage />} />
+          <Route path="/people" element={<PeoplePage />} />
+          <Route path="/people/new" element={<NewPersonPage />} />
+          <Route path="/people/:id" element={<PersonPage />} />
+          <Route path="/people/:id/edit" element={<EditPersonPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

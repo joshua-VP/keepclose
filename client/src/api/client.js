@@ -7,6 +7,9 @@ export class ApiError extends Error {
   }
 }
 
+// Tells the app when the server says nobody is logged in, e.g. after expiry.
+export const UNAUTHORIZED_EVENT = 'keepclose:unauthorized';
+
 export async function apiRequest(path, { method = 'GET', body } = {}) {
   let response;
   try {
@@ -23,6 +26,7 @@ export async function apiRequest(path, { method = 'GET', body } = {}) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (response.status === 401) window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
     throw new ApiError(
       data?.error?.message || 'The server is unavailable',
       response.status,

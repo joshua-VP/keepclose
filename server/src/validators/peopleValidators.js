@@ -1,38 +1,41 @@
 import { z } from 'zod';
+import { RELATIONSHIPS, RHYTHM_UNITS } from '../models/Person.js';
 
-const RELATIONSHIP_ENUM = ['family', 'friend', 'partner', 'colleague', 'other'];
-const PHONE_REGEX = /^\+[\d\s]+$/;
+const PHONE_MESSAGE = 'Start with + and the country code, for example +91 98765 43210';
 
-export const peopleSearchSchema = z.object({
-  search: z.string().optional(),
+const name = z
+  .string('Enter a name')
+  .trim()
+  .min(1, 'Enter a name')
+  .max(80, 'Name must be 80 characters or fewer');
+
+const relationship = z.enum(RELATIONSHIPS, 'Choose a relationship');
+
+// Saved without spaces or punctuation, ready for call and WhatsApp links.
+const phone = z
+  .string(PHONE_MESSAGE)
+  .transform((value) => value.replace(/[\s().-]/g, ''))
+  .pipe(z.string().regex(/^\+[1-9]\d{7,14}$/, PHONE_MESSAGE))
+  .nullable();
+
+const rhythm = z
+  .object({
+    every: z
+      .number('Enter a number')
+      .int('Use a whole number')
+      .min(1, 'Must be at least 1')
+      .max(999, 'Must be 999 or less'),
+    unit: z.enum(RHYTHM_UNITS, 'Choose hours, days or weeks'),
+  })
+  .nullable();
+
+export const createPersonSchema = z.object({
+  name,
+  relationship: relationship.default('friend'),
+  phone: phone.default(null),
+  rhythm: rhythm.default(null),
 });
 
-export const peopleCreateSchema = z.object({
-  name: z.string().trim().min(1).max(80),
-  relationship: z.enum(RELATIONSHIP_ENUM).default('friend'),
-  phone: z
-    .string()
-    .regex(PHONE_REGEX, 'Phone must start with + and contain only digits and spaces')
-    .nullish(),
-  rhythm: z
-    .object({
-      every: z.number().positive(),
-      unit: z.enum(['hours', 'days', 'weeks']),
-    })
-    .nullish(),
-});
-
-export const peopleUpdateSchema = z.object({
-  name: z.string().trim().min(1).max(80).optional(),
-  relationship: z.enum(RELATIONSHIP_ENUM).optional(),
-  phone: z
-    .string()
-    .regex(PHONE_REGEX, 'Phone must start with + and contain only digits and spaces')
-    .nullish(),
-  rhythm: z
-    .object({
-      every: z.number().positive(),
-      unit: z.enum(['hours', 'days', 'weeks']),
-    })
-    .nullish(),
-});
+export const updatePersonSchema = z
+  .object({ name, relationship, phone, rhythm })
+  .partial();
