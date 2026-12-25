@@ -19,6 +19,10 @@ const email = z
   .max(254, 'Email is too long')
   .pipe(z.email('Enter a valid email address'));
 
+export const timeZoneSchema = z
+  .string('Choose a time zone')
+  .refine(isTimeZone, { error: 'Unknown time zone' });
+
 export const registerSchema = z.object({
   name: z
     .string('Enter your name')
@@ -32,10 +36,7 @@ export const registerSchema = z.object({
     .refine((value) => Buffer.byteLength(value) <= MAX_PASSWORD_BYTES, {
       error: 'Password is too long',
     }),
-  timeZone: z
-    .string()
-    .refine(isTimeZone, { error: 'Unknown time zone' })
-    .default('UTC'),
+  timeZone: timeZoneSchema.default('UTC'),
 });
 
 export const loginSchema = z.object({
