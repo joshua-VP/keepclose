@@ -1,18 +1,19 @@
 import { useState } from 'react';
 
 // Handles the busy and error states shared by every form.
-export function useFormSubmit(onSubmit) {
+export function useFormSubmit(onSubmit, { resetOnSuccess = false } = {}) {
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const form = event.currentTarget;
 
     setError(null);
     setSubmitting(true);
     try {
-      await onSubmit(values);
+      await onSubmit(Object.fromEntries(new FormData(form)));
+      if (resetOnSuccess) form.reset();
     } catch (err) {
       setError(err);
     } finally {

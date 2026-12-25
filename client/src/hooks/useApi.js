@@ -19,6 +19,6 @@ export function useApi(path) {
     };
   }, [path, attempt]);
 
-  const retry = useCallback(() => setAttempt((count) => count + 1), []);
-  return { ...state, retry };
+  const reload = useCallback(() => setAttempt((count) => count + 1), []);
+  return { ...state, reload };
 }

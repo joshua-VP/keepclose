@@ -26,8 +26,9 @@ export default function Layout() {
             Today
           </NavLink>
           <NavLink to="/people">People</NavLink>
+          <NavLink to="/settings">Settings</NavLink>
         </nav>
-        <button type="button" className="button-plain" onClick={handleLogout}>
+        <button type="button" className="button-plain button-small" onClick={handleLogout}>
           Log out
         </button>
       </header>

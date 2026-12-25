@@ -7,14 +7,14 @@ import { useApi } from '../hooks/useApi.js';
 export default function EditPersonPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data, error, retry } = useApi(`/people/${id}`);
+  const { data, error, reload } = useApi(`/people/${id}`);
 
   async function handleSave(details) {
     await apiRequest(`/people/${id}`, { method: 'PATCH', body: details });
     navigate(`/people/${id}`, { replace: true });
   }
 
-  if (error) return <ErrorMessage error={error} onRetry={retry} />;
+  if (error) return <ErrorMessage error={error} onRetry={reload} />;
   if (!data) return <p role="status">Loading…</p>;
 
   return (

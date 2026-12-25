@@ -48,6 +48,10 @@ export function AuthProvider({ children }) {
         });
         setUser(data.user);
       },
+      async updateSettings(details) {
+        const data = await apiRequest('/settings', { method: 'PATCH', body: details });
+        setUser(data.user);
+      },
       async logout() {
         await apiRequest('/auth/logout', { method: 'POST' });
         setUser(null);

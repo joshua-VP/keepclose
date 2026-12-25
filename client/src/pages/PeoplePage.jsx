@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import FormField from '../components/FormField.jsx';
+import PersonCard from '../components/PersonCard.jsx';
 import { useApi } from '../hooks/useApi.js';
-import { capitalize, describeRhythm } from '../utils/people.js';
 
 const SEARCH_DELAY_MS = 250;
 
@@ -18,7 +18,7 @@ export default function PeoplePage() {
   }, [text]);
 
   const query = search ? `?search=${encodeURIComponent(search)}` : '';
-  const { data, error, loading, retry } = useApi(`/people${query}`);
+  const { data, error, loading, reload } = useApi(`/people${query}`);
   const people = data?.people;
 
   return (
@@ -35,7 +35,7 @@ export default function PeoplePage() {
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
-      <ErrorMessage error={error} onRetry={retry} />
+      <ErrorMessage error={error} onRetry={reload} />
       {loading && !people && <p role="status">Loading…</p>}
       {people?.length === 0 && (
         <p role="status">
@@ -47,14 +47,7 @@ export default function PeoplePage() {
       {people?.length > 0 && (
         <ul className="list">
           {people.map((person) => (
-            <li key={person.id}>
-              <Link to={`/people/${person.id}`} className="card">
-                <strong>{person.name}</strong>
-                <span className="muted">
-                  {capitalize(person.relationship)} · {describeRhythm(person.rhythm)}
-                </span>
-              </Link>
-            </li>
+            <PersonCard key={person.id} person={person} onChange={reload} />
           ))}
         </ul>
       )}

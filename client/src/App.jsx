@@ -8,6 +8,7 @@ import NewPersonPage from './pages/NewPersonPage.jsx';
 import PeoplePage from './pages/PeoplePage.jsx';
 import PersonPage from './pages/PersonPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
+import SettingsPage from './pages/SettingsPage.jsx';
 import TodayPage from './pages/TodayPage.jsx';
 
 export default function App() {
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/people/new" element={<NewPersonPage />} />
           <Route path="/people/:id" element={<PersonPage />} />
           <Route path="/people/:id/edit" element={<EditPersonPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
