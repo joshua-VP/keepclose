@@ -157,7 +157,8 @@ I used two AI tools.
 routes and validators". I then reviewed and corrected it, and added the controller
 and tests. Details are in [docs/code0-log.md](docs/code0-log.md).
 
-Planned Code0 tasks, still to be completed and logged:
+Planned Code0 tasks. These are not done yet; they are waiting for the daily free
+limit on OpenRouter to reset:
 
 1. **Code review:** ask Code0 to review the timer and contact logic, then apply only
    the changes I choose.
