@@ -17,3 +17,89 @@ body {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+.page-narrow {
+  max-width: 24rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  color: #0b6e5f;
+  text-decoration: none;
+}
+
+a {
+  color: #0b6e5f;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  border: 1px solid #8a94a0;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #b42318;
+}
+
+.alert {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  color: #7a1a12;
+  background: #fdecea;
+}
+
+button {
+  padding: 0.625rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #0b6e5f;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-plain {
+  color: #0b6e5f;
+  background: transparent;
+  border-color: #0b6e5f;
+}
+
+:focus-visible {
+  outline: 3px solid #f0a830;
+  outline-offset: 2px;
+}

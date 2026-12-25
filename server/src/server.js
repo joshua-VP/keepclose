@@ -1,6 +1,13 @@
 import app from './app.js';
 import { connectDatabase } from './config/db.js';
-import { env } from './config/env.js';
+import { assertValidEnv, env } from './config/env.js';
+
+try {
+  assertValidEnv();
+} catch (error) {
+  console.error(`Invalid configuration: ${error.message}`);
+  process.exit(1);
+}
 
 try {
   await connectDatabase(env.mongoUri);

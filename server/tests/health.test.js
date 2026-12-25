@@ -1,14 +1,16 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import app from '../src/app.js';
-import { connectDatabase, disconnectDatabase } from '../src/config/db.js';
-
-const TEST_URI =
-  process.env.TEST_MONGODB_URI || 'mongodb://127.0.0.1:27017/keepclose_test';
+import { disconnectDatabase } from '../src/config/db.js';
+import { closeTestDatabase, connectTestDatabase } from './helpers/db.js';
 
 describe('API basics', () => {
-  beforeAll(() => connectDatabase(TEST_URI));
-  afterAll(() => disconnectDatabase());
+  beforeAll(() => connectTestDatabase());
+  afterAll(async () => {
+    // The last test disconnects, so reconnect to clean up.
+    await connectTestDatabase();
+    await closeTestDatabase();
+  });
 
   it('reports ok when the database is connected', async () => {
     const res = await request(app).get('/api/health');
