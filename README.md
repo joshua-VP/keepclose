@@ -150,11 +150,19 @@ logout requires login. Errors look like `{ "error": { "message", "fields" } }`.
 
 ## AI development experience
 
-<!-- TODO: write this section in your own words before submitting. -->
+I used two AI tools.
 
-I used two AI tools:
+**Code0 (VS Code extension)** was used for the People feature. Its first draft
+(model, validators and routes) is in the commit "Add first draft of People model,
+routes and validators". I then reviewed and corrected it, and added the controller
+and tests. Details are in [docs/code0-log.md](docs/code0-log.md).
 
-- **Code0** (VS Code extension): TODO, summarise your 3–5 activities. Details are in
-  [docs/code0-log.md](docs/code0-log.md).
-- **Claude Code**: planned and built much of the app, including login, timers, the
-  screens and most of the tests. Its commits list it as co-author.
+Planned Code0 tasks, still to be completed and logged:
+
+1. **Code review:** ask Code0 to review the timer and contact logic, then apply only
+   the changes I choose.
+2. **Tests:** ask Code0 to add unit tests for the date and people helper functions.
+3. **Birthdays:** ask Code0 to add birthdays and show upcoming ones on the Today page.
+
+**Claude Code** planned and built most of the app, including login, timers, the
+screens and most of the tests. Its commits list it as co-author.
